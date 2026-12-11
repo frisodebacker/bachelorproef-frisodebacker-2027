@@ -15,37 +15,69 @@
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+\noindent\begin{minipage}{\linewidth}
+\textbf{Kleurencode in deze inleiding:}\\[3pt]
+{\footnotesize%
+\colorbox{hogent-blue!14}{\strut Concrete probleemstelling}\hspace{3pt}%
+\colorbox{hogent-ochre!22}{\strut Hoofdonderzoeksvraag}\\[3pt]%
+\colorbox{hogent-orange!16}{\strut Deelvragen probleemdomein}\hspace{3pt}%
+\colorbox{hogent-lightgreen!22}{\strut Deelvragen oplossingsdomein}}
+\end{minipage}
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+\subsection{Kader en probleemstelling}%
+\label{subsec:probleemstelling}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+In webontwikkeling en op sommige embedded platformen bestaat \emph{live reload} of \emph{hot reload}, waarbij codewijzigingen worden doorgevoerd zonder het programma volledig te herstarten \autocite{Rein2019,GurdeepSingh2019}. Bij de meeste microcontrollers met beperkte hardware is dat nog geen standaard. Ontwikkelaars gebruiken daar meestal een vaste cyclus van aanpassen, compileren, flashen en herstarten \autocite{GurdeepSingh2019}.
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+Dit onderzoek focust op de concrete casus van \textbf{Swift for Arduino (S4A)}, een ontwikkelomgeving waarmee ontwikkelaars Swift-code compileren naar native code voor AVR-microcontrollers, zoals die van de Arduino Uno \autocite{SwiftForArduino2024}.
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\begin{probleembox}
+\textbf{Concrete probleemstelling (casus Swift for Arduino):}
+Binnen \textbf{Swift for Arduino (S4A)} moet bij elke codewijziging het volledige programma opnieuw worden gecompileerd, geflasht en herstart op de AVR-microcontroller \autocite{SwiftForArduino2024}. Hierdoor gaat de runtime-toestand telkens verloren en moet de ontwikkelaar na elke aanpassing opnieuw de gewenste situatie bereiken. Binnen de Swift for Arduino-groep (vertegenwoordigd door co-promotor Paul Shelley) kwam daarom de concrete vraag of live of hot reload mogelijk is binnen S4A, rekening houdend met de beperkte hardware van een AVR-microcontroller.
+\end{probleembox}
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+De doelgroep van deze bachelorproef bestaat uit de ontwikkelaars en gebruikers van Swift for Arduino, en ruimer uit embedded ontwikkelaars die met native gecompileerde code op AVR-microcontrollers werken.
+
+\subsection{Onderzoeksvragen}%
+\label{subsec:onderzoeksvragen}
+
+Uit deze probleemstelling volgt de centrale onderzoeksvraag:
+
+\begin{hoofdvraagbox}
+\textbf{Hoofdonderzoeksvraag:}
+\emph{Welke techniek voor live reload is haalbaar en het meest geschikt voor embedded systemen die ontwikkeld worden met Swift for Arduino, en wat zijn de afwegingen op het vlak van geheugengebruik, uitvoeringssnelheid en betrouwbaarheid?}
+\end{hoofdvraagbox}
+
+Om deze vraag te beantwoorden worden deelvragen opgesteld voor het probleemdomein en het oplossingsdomein.
+
+\begin{probleemvragenbox}
+\textbf{Deelvragen probleemdomein:}
+\begin{enumerate}[label=\textbf{P\arabic*.}, leftmargin=*, itemsep=1pt]
+  \item Welke tekortkomingen heeft de huidige ontwikkelcyclus (compileren, flashen, herstarten) binnen Swift for Arduino en hoeveel tijd gaat daarin verloren?
+  \item Wat verstaat men onder live reload, hot reload en live programming, en welke voordelen worden in de literatuur aangetoond?
+  \item Welke beperkingen leggen de AVR-hardware en de native compilatie van S4A op aan live reload?
+  \item Welke eisen stellen S4A-ontwikkelaars en -gebruikers aan een live-reloadoplossing (zoals toestandsbehoud, wachttijd en veiligheid)?
+  \item Welke risico's brengt het live updaten van code met zich mee (zoals een inconsistente toestand of instabiliteit)?
+\end{enumerate}
+\end{probleemvragenbox}
+
+\begin{oplossingsvragenbox}
+\textbf{Deelvragen oplossingsdomein:}
+\begin{enumerate}[label=\textbf{O\arabic*.}, leftmargin=*, itemsep=1pt]
+  \item Welke bestaande technieken voor live updates op microcontrollers bestaan er en hoe verschillen ze van elkaar?
+  \item Welke van die technieken zijn toepasbaar op een AVR-microcontroller met native Swift-code, en welke vragen een aangepaste compiler of runtime?
+  \item Hoe kan de toestand van het programma veilig behouden of overgedragen worden tijdens een update?
+  \item Hoe kan een proof-of-concept in de bestaande S4A-workflow worden geïntegreerd?
+  \item Hoe presteert het prototype op het vlak van updatetijd en extra resourcegebruik vergeleken met de klassieke flash-en-herstartaanpak?
+\end{enumerate}
+\end{oplossingsvragenbox}
+
+\subsection{Doelstellingen}%
+\label{subsec:doelstellingen}
+
+Het concrete eindresultaat van dit onderzoek bestaat uit drie onderdelen: een vergelijkende analyse van geschikte live-updatetechnieken voor S4A op AVR-hardware, een werkend proof-of-concept op een Arduino Uno, en een meetrapport met een aanbeveling voor het S4A-team over de haalbaarheid en afwegingen.
 
 %---------- Stand van zaken ---------------------------------------------------
-
-\section{Literatuurstudie}%
-\label{sec:literatuurstudie}
-
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
-
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
-
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
-
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
-
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
 
 % Voor literatuurverwijzingen zijn er twee belangrijke commando's:
 % \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
@@ -54,31 +86,83 @@ Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle no
 %   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
 %   ...'')
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+\section{Literatuurstudie}%
+\label{sec:literatuurstudie}
+
+\subsection{Probleemdomein: live programming en AVR-beperkingen}%
+\label{subsec:lit_probleemdomein}
+
+\textcite{Rein2019} onderzochten in een literatuurstudie hoe verschillende programmeeromgevingen \emph{live programming} en \emph{exploratory programming} invullen. Zij tonen aan dat snelle feedback tijdens het programmeren helpt om het gedrag van een programma sneller te begrijpen en wijzigingen vlotter te testen \autocite{Rein2019}.
+
+Bij microcontrollers is deze manier van werken veel moeilijker te realiseren. \textcite{GurdeepSingh2019} beschrijven dat embedded ontwikkelaars bij elke wijziging opnieuw moeten compileren, flashen en herstarten. Daardoor gaat de actuele programmastatus verloren en kost het extra tijd om fouten opnieuw op te wekken \autocite{GurdeepSingh2019}.
+
+Binnen Swift for Arduino wordt Swift gecompileerd naar native machinecode voor AVR-microcontrollers \autocite{SwiftForArduino2024}. Een veelgebruikte chip zoals de ATmega328P op de Arduino Uno heeft echter slechts 32~KB Flash-geheugen en 2~KB SRAM \autocite{Microchip2020}. Bovendien heeft het Flash-geheugen een beperkte levensduur van 10.000 wis- en schrijfcycli en kan code enkel vanuit Flash worden uitgevoerd, waarbij zelfprogrammering via de bootloader verloopt \autocite{Microchip2020}. Deze strikte beperkingen maken live reload op AVR een stuk complexer dan in web- of desktopomgevingen.
+
+\subsection{Oplossingsdomein: live updates op microcontrollers}%
+\label{subsec:lit_oplossingsdomein}
+
+In de vakliteratuur bestaan verschillende benaderingen om code tijdens uitvoering op microcontrollers te updaten.
+
+Een eerste aanpak werkt met een virtuele machine (VM). \textcite{GurdeepSingh2019} ontwikkelden \emph{WARDuino}, een WebAssembly-VM voor microcontrollers die live code-updates en debugging ondersteunt zonder de volledige firmware te herflashen. Een VM biedt flexibiliteit, maar vraagt extra geheugen en rekenkracht. Voor een 8-bit AVR met 2~KB SRAM en native Swift-code vormt dat een belangrijke beperking \autocite{Microchip2020,SwiftForArduino2024}.
+
+Een tweede aanpak richt zich op dynamische herconfiguratie en het uitvoeren van code tijdens runtime op IoT-microcontrollers. \textcite{Marevac2025} beschrijven een raamwerk dat dynamische herconfiguratie en ``on-the-fly'' code-uitvoering mogelijk maakt zonder volledige manuele herflashing. Dit verhoogt de flexibiliteit van embedded systemen, al wordt dergelijk onderzoek vaak getest op ruimere IoT-microcontrollers met meer geheugen dan een Arduino Uno \autocite{Marevac2025}.
+
+Een derde aanpak werkt dichter op de hardware door specifieke codesegmenten tijdens runtime te vervangen. \textcite{PintoNeves2024} stellen een methode voor om firmware op microcontrollers tijdens uitvoering bij te werken zonder systeemherstart. Door enkel gerichte delen van de code te vervangen in plaats van het volledige geheugen te herschrijven, wordt de update efficiënter \autocite{PintoNeves2024}.
+
+Bestaand onderzoek toont dus aan dat live updates op microcontrollers op meerdere manieren mogelijk zijn, maar het is nog niet onderzocht welke techniek praktisch haalbaar en het meest geschikt is voor native Swift-code op de beperkte AVR-architectuur binnen Swift for Arduino.
 
 %---------- Methodologie ------------------------------------------------------
+
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek wordt uitgevoerd in vier fasen, waarbij elke fase gekoppeld is aan concrete deelvragen uit het probleem- en oplossingsdomein (zie Tabel~\ref{tab:methodologie}). Er wordt gekozen voor literatuuronderzoek, een gesprek met de co-promotor en directe metingen op echte hardware, zodat de resultaten objectief en meetbaar blijven.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\begin{table}[!htb]
+  \centering
+  \caption{Overzicht van de onderzoeksfasen, deelvragen, deliverables en tijdschatting (2026--2027).}
+  \label{tab:methodologie}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\columnwidth}{@{}p{2.1cm}p{1.2cm}Xp{1.1cm}@{}}
+    \toprule
+    \textbf{Fase} & \textbf{Vragen} & \textbf{Deliverable} & \textbf{Duur} \\
+    \midrule
+    \textbf{1. Literatuur en vereisten} & P1--P5, O1 & Overzicht beperkingen, vereistenlijst en baseline-metingen & 4 w. \\
+    \textbf{2. Vergelijking en ontwerp} & O1--O3 & Evaluatiematrix en technisch ontwerp van het PoC & 3 w. \\
+    \textbf{3. Uitwerking PoC} & O4 & Werkend PoC op Arduino Uno in GitHub-repo & 5 w. \\
+    \textbf{4. Evaluatie en metingen} & P5, O5 & Meetresultaten, risico-overzicht en advies voor S4A & 3 w. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\subsection{Fase 1: Literatuur, vereisten en baseline (P1-P5, O1)}%
+\label{subsec:fase1}
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+Eerst worden de bestaande live-updatetechnieken en de beperkingen van de ATmega328P en Swift for Arduino verder in kaart gebracht. Via een gestructureerd interview met co-promotor Paul Shelley worden de concrete eisen van S4A vastgelegd, zoals gewenste wachttijd, geheugenlimieten en toestandsbehoud. Tegelijk wordt de huidige S4A-workflow (compileren, flashen en herstarten) op een Arduino Uno opgemeten aan de hand van enkele eenvoudige testprogramma's om een objectieve baseline te bepalen.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\subsection{Fase 2: Vergelijkende analyse en ontwerp (O1-O3)}%
+\label{subsec:fase2}
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+De gevonden technieken (zoals een VM-aanpak, dynamische herconfiguratie en partiële native updates) worden vergeleken op geheugengebruik, updatetijd, uitvoeringskosten, haalbaarheid met native Swift-code en risico's. Voor de best passende techniek wordt een concreet ontwerp uitgewerkt, inclusief een strategie om de runtime-toestand veilig te bewaren tijdens een update.
+
+\subsection{Fase 3: Implementatie van het proof-of-concept (O4)}%
+\label{subsec:fase3}
+
+Het gekozen ontwerp wordt uitgewerkt tot een proof-of-concept op een Arduino Uno (ATmega328P) met de Swift for Arduino-toolchain en de nodige ondersteunende scripts of bootloader-aanpassingen. Om het onderzoek haalbaar te houden binnen de voorziene tijd, wordt het PoC afgebakend tot een beperkte set aanpasbare functies en eenvoudige globale variabelen.
+
+\subsection{Fase 4: Evaluatie en benchmarking (P5, O5)}%
+\label{subsec:fase4}
+
+Het prototype wordt met dezelfde testprogramma's uit Fase~1 vergeleken met de klassieke compile-flash-herstartaanpak. Daarbij worden vier aspecten gemeten: de updatetijd (in milliseconden), het extra Flash- en SRAM-gebruik (in bytes), de impact op de uitvoeringssnelheid, en de betrouwbaarheid bij herhaalde of afgebroken updates.
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
+Op basis van de beperkte hardware van de ATmega328P (32~KB Flash en 2~KB SRAM) wordt verwacht dat zwaardere oplossingen zoals een volledige virtuele machine te veel geheugen vragen voor Swift for Arduino \autocite{Microchip2020,GurdeepSingh2019}. Een lichtere, native aanpak waarbij enkel delen van de code worden bijgewerkt, lijkt daarentegen beter haalbaar \autocite{PintoNeves2024}.
 
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
+Verwacht wordt dat het proof-of-concept de updatetijd bij kleine codewijzigingen verkort en de programmastatus kan behouden zonder volledige herstart, in ruil voor een beperkte toename in Flash- en SRAM-gebruik en een kleine vertraging bij functie-aanroepen. De meetresultaten zullen worden vergeleken in overzichtelijke grafieken (met de testprogramma's op de $x$-as en de updatetijd of het geheugengebruik op de $y$-as, telkens voor de klassieke aanpak tegenover het PoC).
 
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+\paragraph{Verwachte conclusie}
+Als deze verwachte resultaten bevestigd worden door de metingen, kan worden geconcludeerd dat een gerichte vorm van live reload technisch haalbaar is binnen Swift for Arduino op AVR-microcontrollers, zolang duidelijke grenzen worden gerespecteerd rond geheugengebruik en toestandsbehoud. Voor het Swift for Arduino-team levert dit onderzoek een onderbouwd advies en een eerste prototype op waarmee kan worden beslist of verdere integratie in S4A zinvol is.
